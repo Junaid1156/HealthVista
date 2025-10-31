@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account - MedBot</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        /* Apply Subtle Background Color */
+        body {
+            background-color: #D9F0EB; /* Soft cyan-green shade */
+            color: #004d40;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* Form Container */
+        .form-container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 2px 2px 15px rgba(0, 0, 0, 0.2);
+            width: 400px;
+            text-align: center;
+        }
+
+        /* Form Title */
+        .form-container h2 {
+            margin-bottom: 20px;
+            color: rgb(25, 170, 155);
+        }
+
+        /* Password Hint */
+        .password-hint {
+            font-size: 12px;
+            color: gray;
+            text-align: left;
+            margin-top: 5px;
+        }
+
+        /* Submit Button */
+        .btn-submit {
+            background-color: rgb(25, 170, 155);
+            color: white;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            border-radius: 5px;
+            font-size: 18px;
+            transition: 0.3s;
+        }
+
+        .btn-submit:hover {
+            background-color: rgb(22, 150, 135);
+        }
+
+        /* Links Section */
+        .links {
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .links a {
+            text-decoration: none;
+            color: rgb(25, 170, 155);
+            font-weight: bold;
+        }
+
+        .links a:hover {
+            text-decoration: underline;
+        }
+
+        /* Eye Icon Styling */
+        .input-group-text {
+            cursor: pointer;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="form-container">
+        <h2>Create Account</h2>
+        <form>
+            <div class="mb-3">
+                <input type="text" class="form-control" placeholder="Full Name" required>
+            </div>
+            <div class="mb-3">
+                <input type="tel" class="form-control" placeholder="Phone Number" required pattern="[0-9]{10}" maxlength="10" title="Enter a valid 10-digit phone number">
+            </div>
+            <div class="mb-3">
+                <input type="date" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <input type="text" class="form-control" placeholder="Username" required>
+            </div>
+            <div class="mb-3">
+                <input type="email" class="form-control" placeholder="Email ID" required>
+            </div>
+
+            <!-- Password Input with Eye Icon Inside -->
+            <div class="mb-3">
+                <div class="input-group">
+                    <input type="password" class="form-control" id="password" placeholder="Password" required pattern="(?=.*[a-z])(?=.*[A-Z]).{8,}" 
+                    title="Password must be at least 8 characters long and include at least one uppercase and one lowercase letter.">
+                    <span class="input-group-text" onclick="togglePassword()">👁️</span>
+                </div>
+                <p class="password-hint">⚠ Password must be at least 8 characters long and contain at least 1 uppercase and 1 lowercase letter.</p>
+            </div>
+
+            <button type="submit" class="btn-submit">Create Account</button>
+        </form>
+
+        <!-- Login and Policy Links -->
+        <div class="links">
+            <p>Already have an account? <a href="#">Login</a></p>
+            <p><a href="#">Terms and Conditions</a> | <a href="#">Privacy Policy</a></p>
+        </div>
+    </div>
+
+    <script>
+        function togglePassword() {
+            var passwordField = document.getElementById("password");
+            if (passwordField.type === "password") {
+                passwordField.type = "text";
+            } else {
+                passwordField.type = "password";
+            }
+        }
+    </script>
+
+</body>
+</html>

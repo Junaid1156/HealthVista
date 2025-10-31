@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediPal</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+ <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Apply Subtle Background Color */
+        body {
+            background-color: #D9F0EB; /* Soft cyan-green shade */
+            color: #004d40; /* Darker text for readability */
+body {
+    background-image: url('C:\Users\tasne\OneDrive\Desktop\MedBot\doctor.png'); /* Replace with your image path */
+    background-size: cover; /* Ensures the image covers the whole background */
+    background-position: center; /* Centers the image */
+    background-attachment: fixed; /* Ensures the background is fixed during scrolling */
+    color: #004d40; /* Keeps the text color for readability */
+}
+
+        }
+        
+        /* Enlarged Top Bar */
+        .topbar {
+            width: 100%;
+            background-color: rgb(25, 170, 155);
+            padding: 55px 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center; /* Align items vertically */
+            padding-left: 30px;
+            height: 70px;
+        }
+        
+        /* Logo Image (PNG Format) */
+        .topbar img {
+            height: 100px; /* Fixed height */
+            margin-right: 15px; /* Space between logo and text */
+        }
+
+        .topbar a {
+            padding: 15px 25px;
+            text-decoration: none;
+            font-size: 22px;
+            color: white;
+            display: inline-block;
+            font-weight: bold;
+        }
+        
+        .topbar a:hover {
+            background-color: rgb(22, 150, 135);
+            border-radius: 5px;
+        }
+
+        /* Page Content */
+        .content {
+            margin-top: 120px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* MedBot Chatbox */
+        #medbot {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 350px;
+            height: 450px;
+            border-radius: 10px;
+            background: white;
+            box-shadow: 2px 2px 15px rgba(0, 0, 0, 0.2);
+            display: none;
+            overflow: hidden;
+        }
+
+        #medbot h5 {
+            background-color: rgb(25, 170, 155);
+            color: white;
+            padding: 10px;
+            text-align: center;
+            border-radius: 10px 10px 0 0;
+        }
+
+        /* Glowing Button Animation */
+        @keyframes glow {
+            0% { box-shadow: 0 0 5px rgba(0, 255, 255, 0.5); }
+            50% { box-shadow: 0 0 15px rgba(0, 255, 255, 1); }
+            100% { box-shadow: 0 0 5px rgba(0, 255, 255, 0.5); }
+        }
+
+        /* MedBot Button with Glow */
+        .medbot-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: rgb(25, 170, 155);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 50px;
+            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+            transition: 0.3s;
+            animation: glow 2s infinite alternate;
+        }
+
+        .medbot-btn:hover {
+            background-color: rgb(22, 150, 135);
+        }
+ .healthcare-tips, .about-medbot {
+      max-width: 900px;
+      margin: 30px auto;
+      background-color: #ffffff;
+      padding: 20px 20px 20px 20px;
+      border-radius: 10px;
+      box-shadow: 2px 2px 15px rgba(0, 0, 0, 0.1);
+    }
+
+/* General Styling */
+    .home-content {
+        padding: 80px 10%;
+        background-color: #D9F0EB;
+    }
+
+    .content-container {
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+    }
+
+    .content-box {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 2px 2px 15px rgba(0, 0, 0, 0.1);
+        opacity: 0; /* Hidden initially for animation */
+        transform: translateY(20px);
+        transition: opacity 1s ease, transform 1s ease;
+    }
+
+    .text-area {
+        flex: 1;
+        color: #004d40;
+    }
+
+    .text-area h2 {
+        font-size: 2rem;
+        margin-bottom: 10px;
+    }
+
+    .text-area p {
+        font-size: 1.2rem;
+    }
+
+    .content-box img {
+        width: 400px;
+        height: 250px;
+        object-fit: cover;
+        border-radius: 10px;
+        transition: transform 0.5s ease;
+    }
+    .slideshow-container {
+        margin-top: 120px; /* Space from top */
+        width: 100%;
+        height: 400px; /* Adjust height */
+        overflow: hidden;
+        background-color: #004d40; /* Darker background */
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    
+    /* Slideshow Wrapper */
+    .slideshow {
+        display: flex;
+        width: 500%; /* 5 images */
+        animation: slideShow 5s linear infinite;
+    }
+    
+    /* Individual Images */
+    .slideshow img {
+        width: 100vw; /* Show one image at a time */
+        height: 100%;
+        object-fit: cover; /* Ensures full coverage */
+    }
+    
+    /* Smooth Sliding Animation */
+    @keyframes slideShow {
+        0% { transform: translateX(0); }
+        20% { transform: translateX(-100vw); }
+        40% { transform: translateX(-200vw); }
+        60% { transform: translateX(-300vw); }
+        80% { transform: translateX(-400vw); }
+        100% { transform: translateX(0); } /* Restart smoothly */
+    }
+
+    .slide-text {
+        max-width: 400px;
+        color: white;
+    }
+
+    .slide-text h2 {
+        font-size: 2rem;
+        margin-bottom: 10px;
+    }
+
+    .slide-text p {
+        font-size: 1.2rem;
+    }
+
+ /* Slideshow Container */
+ .slideshow-container {
+    margin-top: 0; /* Ensures space from top */
+    width: 100%;
+    overflow: hidden;
+    background-color: #004d40; /* Darker background */
+    padding: 40px 0;
+    display: flex;
+    justify-content: center;
+}
+
+    /* Slideshow Track */
+    .slideshow {
+        display: flex;
+        width: 500%; /* 5 images */
+        animation: slideShow 50s linear infinite;
+    }
+
+    /* Individual Images */
+    .slideshow img {
+        width: 100vw; /* Show one image at a time */
+        height: 600px; /* Reduced height */
+        border-radius: 10px;
+        object-fit: cover;
+    }
+
+
+    /* Slideshow Animation */
+    @keyframes slideShow {
+        0% { transform: translateX(0); }
+        20% { transform: translateX(-100vw); }
+        40% { transform: translateX(-200vw); }
+        60% { transform: translateX(-300vw); }
+        80% { transform: translateX(-400vw); }
+        100% { transform: translateX(0); } /* Loop back smoothly */
+    }
+    </style>
+</head>
+<body>
+
+  
+<!-- Enlarged Top Navigation Bar with PNG Image -->
+<div class="topbar">
+    <img src="C:\Users\tasne\OneDrive\Desktop\MedBot\HealthVista LOGO.png" alt="Logo">
+    <a href="#">Home</a>
+    <a href="file:///C:/Users/tasne/OneDrive/Desktop/MedBot/hos.html">Hospitals</a>
+    <a href="file:///C:/Users/tasne/OneDrive/Desktop/MedBot/pharmacy%20.html">Pharmacies</a>
+    <a href="file:///C:/Users/tasne/OneDrive/Desktop/MedBot/About.html">About Us</a>
+
+    <!-- Smaller Login Button (Aligned to Right) -->
+    <div style="margin-left: auto; padding-right: 20px;">
+        <a href="login.html" class="btn btn-light" style="color: rgb(25, 170, 155); font-weight: bold; font-size: 16px; padding: 10px 12px; border-radius: 5px;">
+            Login
+        </a>
+    </div>
+</div>
+
+<!-- Page Content -->
+<div class="content">
+    <h1>Welcome to MediPal</h1>
+    <p>Find nearby hospitals and pharmacies, and interact with our AI chatbot.</p>
+</div>
+
+
+<section class="home-content">
+    <div class="content-container">
+<div class="slideshow-container">
+    <div class="slideshow">
+        <img src="doctor.png" alt="AI Healthcare">
+        <img src="iStock_74547357_MEDIUM_2.jpg" alt="Doctor Consultation">
+        <img src="build.jpg" alt="Nearby Hospitals">
+        <img src="1.jpg" alt="Medical Assistance">
+        <img src="monitoring.jpg" alt="Health Monitoring">
+    </div>
+</div>
+ 
+    <!-- MedBot Chatbox -->
+    <div id="medbot">
+        <h5>MedBot AI</h5>
+        <div class="p-3">Chatbot interface will be here.</div>
+    </div>
+
+    <!-- MedBot Button with Glow -->
+    <button class="medbot-btn" onclick="toggleMedBot()">Chat with MediPal</button>
+
+<div class="container my-5">
+  <div class="p-4 bg-light rounded shadow-sm">
+    <h3 class="text-primary mb-3">📰 Latest in Health & Wellness</h3>
+    <p class="mb-4">
+      Stay informed with expert articles, wellness tips, and the latest health news from trusted sources. Our curated Health Blog section brings you reliable insights to help you live a healthier, happier life — all in one place.
+    </p>
+    <a href="file:///C:/Users/tasne/OneDrive/Desktop/MedBot/blog.html" class="btn btn-primary">Explore Health Blogs</a>
+  </div>
+</div>
+
+
+  <!-- Healthcare Tips Section -->
+  <div class="healthcare-tips">
+    <h2>Healthcare Tips</h2>
+    <div class="tip">💧 Drink plenty of water every day to stay hydrated.</div>
+    <div class="tip">🥦 Eat balanced meals rich in fruits and vegetables.</div>
+    <div class="tip">🛌 Ensure at least 7-8 hours of quality sleep every night.</div>
+    <div class="tip">🚶‍♂️ Engage in physical activity for 30 minutes daily.</div>
+    <div class="tip">🧠 Take time to relax and manage stress through meditation or hobbies.</div>
+    <div class="tip">🧴 Wash your hands regularly to prevent the spread of germs.</div>
+    <div class="tip">📅 Go for regular health check-ups, even if you feel fine.</div>
+  </div>
+
+
+
+
+<!-- Quick Wellness Routine Section -->
+<div class="container my-5">
+    <h2 class="text-center mb-4">🧘‍♀️ Quick Daily Wellness Routine</h2>
+    <div class="d-flex overflow-auto gap-4 px-2">
+        <div class="card" style="min-width: 220px;">
+            <div class="card-body text-center">
+                <h5 class="card-title">🛌 Wake up Early</h5>
+                <p class="card-text">Start your day with a deep breath and calm mindset.</p>
+            </div>
+        </div>
+        <div class="card" style="min-width: 220px;">
+            <div class="card-body text-center">
+                <h5 class="card-title">🚿 Stay Fresh</h5>
+                <p class="card-text">A morning shower boosts mood and alertness.</p>
+            </div>
+        </div>
+        <div class="card" style="min-width: 220px;">
+            <div class="card-body text-center">
+                <h5 class="card-title">🍽️ Healthy Breakfast</h5>
+                <p class="card-text">Fuel your body with proteins and fiber-rich foods.</p>
+            </div>
+        </div>
+        <div class="card" style="min-width: 220px;">
+            <div class="card-body text-center">
+                <h5 class="card-title">🧘 Yoga or Walk</h5>
+                <p class="card-text">15–30 mins of light movement sets the tone for your day.</p>
+            </div>
+        </div>
+        <div class="card" style="min-width: 220px;">
+            <div class="card-body text-center">
+                <h5 class="card-title">🧠 Mindful Pause</h5>
+                <p class="card-text">Take 5 mins to focus on your breathing or meditate.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Newsletter Signup Section -->
+<div class="container my-5 text-center">
+    <h2 class="mb-3">📬 Stay Updated with Health Tips</h2>
+    <p>Subscribe to our newsletter for monthly wellness advice, new features, and updates.</p>
+    <form class="row justify-content-center">
+        <div class="col-md-6 col-sm-8">
+            <input type="email" class="form-control" placeholder="Enter your email">
+        </div>
+        <div class="col-md-2 col-sm-4 mt-2 mt-md-0">
+            <button type="submit" class="btn btn-success w-100">Subscribe</button>
+        </div>
+    </form>
+</div>
+
+
+<h2 class="text-center my-2">Frequently Asked Questions</h2>
+<div class="accordion" id="faqAccordion">
+  <div class="accordion-item">
+    <h2 class="accordion-header" id="headingOne">
+      <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+        How can I book an appointment?
+      </button>
+    </h2>
+    <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#faqAccordion">
+      <div class="accordion-body">
+        You can book an appointment through our chatbot or by calling our support line.
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <h2 class="accordion-header" id="headingTwo">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+        Is my medical data safe with MediPal?
+      </button>
+    </h2>
+    <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#faqAccordion">
+      <div class="accordion-body">
+        Yes, we use advanced encryption and follow all necessary data privacy laws to ensure your data is secure and confidential.
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <h2 class="accordion-header" id="headingThree">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+        Can MediPal suggest nearby hospitals?
+      </button>
+    </h2>
+    <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#faqAccordion">
+      <div class="accordion-body">
+        Yes! MediPal can show you a list of nearby hospitals and pharmacies based on your location.
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <h2 class="accordion-header" id="headingFour">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+        How does the chatbot understand my symptoms?
+      </button>
+    </h2>
+    <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#faqAccordion">
+      <div class="accordion-body">
+        Our chatbot uses natural language processing and a medical symptom database to understand and match your symptoms to possible causes.
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <h2 class="accordion-header" id="headingFive">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
+        Can I upload medical reports?
+      </button>
+    </h2>
+    <div id="collapseFive" class="accordion-collapse collapse" aria-labelledby="headingFive" data-bs-parent="#faqAccordion">
+      <div class="accordion-body">
+        Absolutely! You can upload test reports directly in the chatbot, which helps us provide more accurate suggestions.
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <h2 class="accordion-header" id="headingSix">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSix" aria-expanded="false" aria-controls="collapseSix">
+        Do I need to create an account to use MediPal?
+      </button>
+    </h2>
+    <div id="collapseSix" class="accordion-collapse collapse" aria-labelledby="headingSix" data-bs-parent="#faqAccordion">
+      <div class="accordion-body">
+        No, you can use most features without an account. However, creating one allows you to save your preferences and medical history for future visits.
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+  <!-- About MedBot Section -->
+  <div class="about-medbot">
+    <h2>About MediPal</h2>
+    <p>
+      MediPal is a smart healthcare assistant designed to help users find nearby hospitals and pharmacies, chat about their symptoms, and receive guidance based on their condition. Users can also upload medical reports and get suggestions for doctors or hospitals. Our goal is to make access to healthcare simple, helpful, and user-friendly.
+    </p>
+  </div>
+
+
+
+<!-- Footer Section -->
+<footer class="text-white" style="background-color: rgb(25, 170, 155); padding: 20px 0; margin-top: 200px;">
+    <div class="container text-center">
+        <div class="row">
+            <!-- Column 1: HealthVista -->
+            <div class="col-md-4">
+                <h5>HealthVista</h5>
+                <ul class="list-unstyled">
+                    <li><a href="file:///C:/Users/tasne/OneDrive/Desktop/MedBot/About.html" class="text-white text-decoration-none">About Us</a></li>
+                    <li><a href="file:///C:/Users/tasne/OneDrive/Desktop/MedBot/blog.html" class="text-white text-decoration-none">Blogs</a></li>
+                    <li><a href="#" class="text-white text-decoration-none">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 2: More -->
+            <div class="col-md-4">
+                <h5>More</h5>
+                <ul class="list-unstyled">
+                    <li><a href="#" class="text-white text-decoration-none">Help</a></li>
+                    <li><a href="#" class="text-white text-decoration-none">Terms & Conditions</a></li>
+                    <li><a href="#" class="text-white text-decoration-none">Privacy Policy</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 3: Social -->
+            <div class="col-md-4">
+                <h5>Social</h5>
+                <ul class="list-unstyled">
+                    <li><a href="#" class="text-white text-decoration-none">Instagram</a></li>
+                    <li><a href="#" class="text-white text-decoration-none">Twitter</a></li>
+                    <li><a href="#" class="text-white text-decoration-none">YouTube</a></li>
+                    <li><a href="#" class="text-white text-decoration-none">Facebook</a></li>
+                    <li><a href="#" class="text-white text-decoration-none">LinkedIn</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <hr class="border-light my-3">
+
+        <!-- Logo and Copyright Section -->
+        <div class="d-flex flex-column align-items-center">
+            <img src="C:\Users\tasne\OneDrive\Desktop\MedBot\HealthVista LOGO.png" alt="HealthVista Logo" style="height: 60px; margin-bottom: 10px;">
+            <p class="mb-0">&copy; 2025 HealthVista. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+    
+    <script>
+        function toggleMedBot() {
+            var medbot = document.getElementById("medbot");
+            if (medbot.style.display === "none" || medbot.style.display === "") {
+                medbot.style.display = "block";
+            } else {
+                medbot.style.display = "none";
+            }
+        }
+
+// Trigger animations when elements are in view
+    function revealOnScroll() {
+        let elements = document.querySelectorAll('.content-box');
+        elements.forEach((el) => {
+            let position = el.getBoundingClientRect().top;
+            let screenHeight = window.innerHeight;
+            if (position < screenHeight - 100) {
+                el.classList.add("active");
+            }
+        });
+    }
+    
+    window.addEventListener("scroll", revealOnScroll);
+
+
+    </script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
